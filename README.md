@@ -1,4 +1,3 @@
-# cartpole-world-model
 <!-- DRAFT assembled from Avery's own notes and results (Dec 13-15, 2026).
      Avery: rewrite anything that doesn't sound like you, check every number
      against the notebook, and delete these comments before pushing. -->
