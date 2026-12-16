@@ -1,7 +1,3 @@
-<!-- DRAFT assembled from Avery's own notes and results (Dec 13-15, 2026).
-     Avery: rewrite anything that doesn't sound like you, check every number
-     against the notebook, and delete these comments before pushing. -->
-
 # CartPole World Model + Planner
 
 I built a CartPole world model (current state + action → next state) and a planner that uses it to imagine action sequences and pick the lowest-cost one. Lower prediction loss didn't mean higher reward: planner scores ranged ~180–440 across models with nearly identical test loss.
@@ -56,7 +52,7 @@ I trained 5 models on the **same data** with different random starting weights, 
 
 [ADD: scatter plot, step-10 rollout error vs planner score]
 
-Across 6 models with nearly identical test loss, **neither test loss nor step-10 rollout error reliably predicted planner reward**. The model with the worst rollout error scored best of the five. Random initialization alone moved the score a lot. <!-- Avery: confirm the earlier model used the same data before keeping "same data" for it -->
+Across 6 models with nearly identical test loss, **neither test loss nor step-10 rollout error reliably predicted planner reward**. The model with the worst rollout error scored best of the five. Random initialization alone moved the score a lot. 
 
 ## What I learned
 - **Objective mismatch:** training M to be accurate one step ahead isn't the same as training it to be useful for control. This matches Lambert et al., *Objective Mismatch in Model-based RL* (2020).
