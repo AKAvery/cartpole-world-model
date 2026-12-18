@@ -89,17 +89,20 @@ This means the first 500 steps fixed an undertrained model, and the planner data
 ## What I learned
 - **Objective mismatch:** training M to be accurate one step ahead isn't the same as training it to be useful for control. This matches Lambert et al., *Objective Mismatch in Model-based RL* (2020).
 - **My hypothesis for why:** the test data comes from random actions (mostly a falling pole), but a working planner spends most of its time near upright. So my error metric grades M on states the planner barely visits.
+- An ensemble only cancels errors the models don't share. If every model has the same blind spot (bias), averaging them doesn't fix it.
+- A stronger planner can make a model worse in practice: CEM searched harder and found plans that exploited model 3's mistakes.
 - **Compounding error:** small one-step errors grow fast when a model feeds on its own predictions.
 - **Experiment design:** change one variable at a time, run enough episodes (std/√n), and save models so results are reproducible.
 - Tools: NumPy, PyTorch (building and training models), Gymnasium.
 
 ## Next
-- **On-policy data loop (like PETS, Chua et al. 2018):** record the states the planner actually visits, add them to the random data, retrain, repeat. Then check whether rollout error on *planner* states predicts reward.
-- Replace random shooting with CEM, and try an ensemble of models.
+- **Push-T world model (state version):** same recipe (random data, MLP world model, CEM planner, on-policy loop) on a harder 2D pushing task.
+- **"Judge before you run":** use a world model to predict whether a pretrained robot policy (LeRobot diffusion policy) will succeed before running it.
+- **Later:** learn from pixels instead of state, then a 3D arm in simulation.
 
 ## How to run
 
-1. Open `first_world_model.ipynb` in Google Colab (File → Open notebook → GitHub tab, then paste this repo's URL).
-2. Run the cells top to bottom. Colab already has PyTorch, NumPy and Matplotlib; the first cell installs Gymnasium (`pip install gymnasium`).
-3. The notebook mounts Google Drive and saves models to `MyDrive/cartpole/`, so approve the Drive pop-up when it appears.
+1. Open `First_World_Model.ipynb` in Google Colab (File → Open notebook → GitHub tab, then paste this repo's URL).
+2. Run the cells top to bottom. Colab already has PyTorch, NumPy and Matplotlib; the first cell installs Gymnasium (`pip install "gymnasium[classic-control]"`).
+3. The notebook mounts Google Drive and saves models to `MyDrive/cartpole/`, so approve the Drive pop-up when it appears. Section 3 must run before anything that loads `model_{i}.pt`.
 4. Runtime: data collection and training take under a minute on CPU. Planner experiments are slow (about 0.6 s per environment step with CEM), so a 5-episode evaluation can take 10 to 20 minutes.
