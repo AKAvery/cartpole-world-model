@@ -33,7 +33,6 @@ Each term is divided by its limit (or its max in the data) so they're on the sam
 
 ### 2. Errors compound over a rollout
 - Mean rollout error: ≈ 3.5e-5 at step 1, **8e-4 at step 10**, **5.2e-3 at step 20**. On a log plot it's close to a straight line, so the error grows roughly exponentially.
-- [ADD: rollout plot, simulated vs one-step error]
 
 ### 3. The planner balances the pole
 - Random actions last **~23 steps** on average. The planner averaged up to **~440 steps** (the max is 500).
@@ -54,7 +53,7 @@ I trained 5 models on the **same data** with different random starting weights, 
 | 4 | 1.0e-4 | 2.7e-3 | **296** |
 | earlier model | 1.4e-4 | 8e-4 | 442 |
 
-[ADD: scatter plot, step-10 rollout error vs planner score]
+![Rollout error did not predict planner score](rollout_vs_score.png)
 
 Across 6 models with nearly identical test loss, **neither test loss nor step-10 rollout error reliably predicted planner reward**. The model with the worst rollout error scored best of the five. Random initialization alone moved the score a lot. 
 
@@ -73,7 +72,7 @@ There was an initial bump, then a plateau, then a much better result, but becaus
 
 ### 9. Control: was it the data or just more training?
 
-Did the loop improve because of the on-policy data, or just because the model got 500 more training steps each round? To check, I ran a control: the same M3, trained on random data only, in 6 rounds of 500 steps (3,000 total), scored after each round with the same planner (CEM) and the same 5 episodes per round. Adam was re-initialized each round in both runs, so the only difference was the training data.
+Did the loop improve because of the on-policy data, or just because the model got 500 more training steps each round? To check, I ran a control: the same M3, trained on random data only, in 6 rounds of 500 steps (3,000 total), scored after each round with the same planner (CEM) and 5 episodes per round. Adam was re-initialized each round in both runs, so the only difference was the training data.
 
 At 500 steps, both were about the same (326.6 random-only vs 342.8 on-policy). After that, random-only stayed around 170 to 280, while the on-policy loop reached 394 to 500.
 
