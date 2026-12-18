@@ -1,5 +1,12 @@
 # CartPole World Model + Planner
 
+
+![CartPole balanced for 500 steps by the CEM planner](cartpole.gif)
+
+
+![On-policy data, not extra training, drives improvement](control.png)
+
+
 I built a CartPole world model (current state + action → next state) and a planner that uses it to imagine action sequences and pick the lowest-cost one. Lower prediction loss didn't mean higher reward: planner scores ranged ~180–440 across models with nearly identical test loss.
 
 ## Why
