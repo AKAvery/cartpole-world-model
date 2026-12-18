@@ -99,7 +99,7 @@ This means the first 500 steps fixed an undertrained model, and the planner data
 
 ## How to run
 
-1. Open `NOTEBOOK.ipynb` in Google Colab (File → Open notebook → GitHub tab, then paste this repo's URL).
+1. Open `first_world_model.ipynb` in Google Colab (File → Open notebook → GitHub tab, then paste this repo's URL).
 2. Run the cells top to bottom. Colab already has PyTorch, NumPy and Matplotlib; the first cell installs Gymnasium (`pip install gymnasium`).
 3. The notebook mounts Google Drive and saves models to `MyDrive/cartpole/`, so approve the Drive pop-up when it appears.
 4. Runtime: data collection and training take under a minute on CPU. Planner experiments are slow (about 0.6 s per environment step with CEM), so a 5-episode evaluation can take 10 to 20 minutes.
